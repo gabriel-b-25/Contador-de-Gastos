@@ -10,19 +10,20 @@ export function FormularioTransacoes({ onAdicionar }: FormularioTransacoesProps)
     const [descricao, setDescricao] = useState('')
     const [valor, setValor] = useState('')
     const [tipo, setTipo] = useState<TipoTransacao>('despesa')
-    const [categoria, setCategoria] = useState<Categoria>('Alimentação')
+    const [categoria, setCategoria] = useState<Categoria | ''>('')
     const [data, setData] = useState(new Date().toLocaleDateString('en-CA'))
     //aqui pt-BR dava erro de formato esperado, então usei en-CA
     const [tentouEnviar, setTentouEnviar] = useState(false)
 
     const descricaoInvalida = descricao.trim().length < 3
     const valorInvalido = Number(valor) <= 0
-
+    const categoriaInvalida = (categoria === '')
+    
     function enviar(e: SubmitEvent<HTMLFormElement>) {
         e.preventDefault()
         setTentouEnviar(true)
 
-        if (descricaoInvalida || valorInvalido) return
+        if (descricaoInvalida || valorInvalido || categoriaInvalida) return
 
         onAdicionar({
             id: crypto.randomUUID(),
@@ -36,6 +37,7 @@ export function FormularioTransacoes({ onAdicionar }: FormularioTransacoesProps)
 
         setDescricao('')
         setValor('')
+        setCategoria('')
         setTentouEnviar(false)
     }
 
@@ -127,16 +129,23 @@ export function FormularioTransacoes({ onAdicionar }: FormularioTransacoesProps)
                         <span className="font-semibold">Categoria</span>
                         <select
                             value={categoria}
-                            onChange={(e) => setCategoria(e.target.value as Categoria)}
+                            onChange={(e) => setCategoria(e.target.value as Categoria | '')}
                             id="categoria"
-                            className="rounded-xl bg-white border border-gray-300 p-2"
+                            className={`rounded-xl border p-2 ${tentouEnviar && categoriaInvalida
+                            ? 'border-red-500 bg-red-50'
+                            : 'border-gray-300 bg-white'
+                            }`}              
                         >
+                            <option disabled value="">Selecione</option>
                             {categorias.map((cat) => (
                                 <option key={cat} value={cat}>
                                     {cat}
                                 </option>
                             ))}
                         </select>
+                        {tentouEnviar && categoriaInvalida && (
+                            <p className="text-xs text-red-600">Escolha uma categoria</p>
+                        )}
                     </label>
 
                     <button
