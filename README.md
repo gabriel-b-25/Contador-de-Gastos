@@ -32,7 +32,7 @@ Digite no terminal:
 
 ## Prints da Aplicação
 
-Os prints mostram ao design e as funcionalidades da aplicação.
+Os prints mostram o design e as funcionalidades da aplicação.
 
 <img width="875" height="557" alt="Controle-de-Gastos_1" src="https://github.com/user-attachments/assets/5e1b82a7-2b4f-438e-bd15-063602ae98eb" />
 
