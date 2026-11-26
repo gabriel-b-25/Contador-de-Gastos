@@ -30,5 +30,12 @@ Digite no terminal:
 2. Inicie o servidor de desenvolvimento: `npm run dev` 
    Acesse o link gerado no terminal.
 
+##Prints da Aplicação
+Os prints mostram ao design e as funcionalidades da aplicação.
 
-```
+<img width="875" height="557" alt="Controle-de-Gastos_1" src="https://github.com/user-attachments/assets/5e1b82a7-2b4f-438e-bd15-063602ae98eb" />
+
+<img width="876" height="524" alt="Controle-de-Gastos_2" src="https://github.com/user-attachments/assets/7d6eb7ca-8dd7-42d2-9889-d51bc0c89d3a" />
+
+<img width="865" height="387" alt="Controle-de-Gastos_3" src="https://github.com/user-attachments/assets/e878b51a-342f-4d72-9d70-6e5603aa9b5a" />
+
